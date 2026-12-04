@@ -172,13 +172,16 @@ def render(day, deep, vids, shorts, tandem):
 
 def main():
     now = datetime.datetime.now(TZ)
+    # GitHub's scheduler often starts this run hours late, after midnight (Saturday morning in Denver). Treat that as still Friday's edition.
+    late = now.weekday() == 5 and now.hour < 10
+    edition = (now - datetime.timedelta(days=1)).date() if late else now.date()
     scheduled = os.environ.get("DIGEST_SEND") == "true"
     last_path = os.path.join(ROOT, "data", "digest-last.txt")
     if scheduled and os.environ.get("DIGEST_FORCE") != "true":
-        if now.weekday() != 4 or not (18 <= now.hour <= 23):   # GitHub's scheduler can start a run hours late, so allow the whole Friday evening
+        if not (late or (now.weekday() == 4 and 18 <= now.hour <= 23)):   # GitHub's scheduler can start a run hours late, so allow the whole Friday evening
             print("Not the Friday send window (6 pm to midnight Denver); nothing to do.")
             return 0
-        if os.path.exists(last_path) and open(last_path).read().strip() == now.date().isoformat():
+        if os.path.exists(last_path) and open(last_path).read().strip() == edition.isoformat():
             print("Already sent today.")
             return 0
     since = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=7)
@@ -202,7 +205,7 @@ def main():
     deep.sort(key=lambda d: d["at"], reverse=True)          # the newest deep dive is the lead story
     tandem = related(deep[0]["id"], deep[0]["title"], known, {x["id"] for x in deep + vids}) if deep else []
     subject = ("Breaking: " + deep[0]["title"]) if deep else "This week at Sobering Stories"
-    html = render(now.date(), deep, vids, shorts, tandem)
+    html = render(edition, deep, vids, shorts, tandem)
     open(os.path.join(ROOT, "data", "digest-preview.html"), "w", encoding="utf-8").write("<!doctype html><meta charset=utf-8><title>%s</title><body style='margin:0;background:#060102'>%s" % (e(subject), html))
     print("Digest built:", subject, "|", len(deep), "deep,", len(vids), "videos,", len(shorts), "shorts,", len(tandem), "keep-falling")
 
@@ -212,7 +215,7 @@ def main():
         return 0
     payload = {"subject": subject, "content": html, "public": False}
     if scheduled:
-        at = now.replace(hour=19, minute=0, second=0, microsecond=0)
+        at = datetime.datetime.combine(edition, datetime.time(19, 0), TZ)
         if at < now + datetime.timedelta(minutes=2):
             at = now + datetime.timedelta(minutes=3)
         payload["send_at"] = at.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -236,7 +239,7 @@ def main():
         print("Kit: saved a DRAFT instead (%s). Verify %s under Kit > Settings > Email, set it on the draft, and send it by hand." % (post(payload).status, FROM_ADDRESS))
         return 1
     if scheduled:
-        open(last_path, "w").write(now.date().isoformat())
+        open(last_path, "w").write(edition.isoformat())
     return 0
 
 
