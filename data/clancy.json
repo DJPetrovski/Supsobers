@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "status": "Mistrial declared Sept. 4, 2026 after a deadlocked jury (reported 11-1 for acquittal). On Nov. 9, 2026 Judge Sullivan denied the defense double jeopardy motion to dismiss, the motion to investigate the holdout juror, and the prosecution's gag order request. On Nov. 16, 2026 Judge Sullivan set the retrial to begin March 29, 2027 over the prosecution's objection (prosecutors had asked for May, then late April); final pretrial conference Feb. 18, 2027. The DA's office has not said what charges it will pursue; defense attorney Reddington expects first-degree murder counts and wants them reduced to second degree. Clancy remains in custody at a Massachusetts hospital. Defense appellate counsel Martin Weinberg says an appeal to the SJC is expected. Per CBS Boston (Nov. 16), prosecutors will retry on first-degree murder charges; next status hearing is Dec. 30, 2026; defense plans to renew its request for a split trial. On Nov. 19, 2026 SJC Justice Dewar found full-court review of the defense appeal warranted; briefs due Dec. 3, Dec. 17, Dec. 28 with oral argument expected January 2027. Jury notes from the first trial were released Nov. 18. On Nov. 24, 2026 prosecutors asked the SJC to postpone the retrial pending the double jeopardy appeal; the SJC denied the request on Nov. 25, keeping the March 29, 2027 date. Per WHDH (Nov. 27), the full SJC will hear oral argument on the double jeopardy appeal on January 8, 2027. On Dec. 2 the Boston Globe and Boston 25 reported oral argument is set for Jan. 8, 2027, and gave Dec. 2 (not Dec. 3) as the defense brief deadline. On Dec. 3 the Boston Globe reported that the defense filed its SJC brief; the Commonwealth's response is due Dec. 17.",
   "trial": [
     {
@@ -416,6 +416,36 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-12-04",
+      "t": "ABC7: Clancy's opening SJC brief, filed by Martin Weinberg and Kevin Reddington, argues the holdout juror \"hijacked\" deliberations, that the judge should have questioned the juror, and that a retrial would violate double jeopardy. Prosecutors' brief is due Dec. 17; arguments in January; retrial set for March 29, 2027.",
+      "u": "https://abc7ny.com/story/lindsay-clancys-lawyers-claim-holdout-juror-hijacked-deliberations-opening-appeal-brief/20117169/",
+      "s": "ABC7"
+    },
+    {
+      "date": "2026-12-04",
+      "t": "Court TV (Lauren Silver, via Yahoo): the defense brief argues there was no \"manifest necessity\" for the mistrial, says the court repeatedly denied requests for fuller juror inquiry, and calls the case \"the antithesis\" of Karen Read's double jeopardy appeal.",
+      "u": "https://www.yahoo.com/news/us/articles/lindsay-clancy-appeal-declares-case-162642976.html",
+      "s": "Court TV / Yahoo"
+    },
+    {
+      "date": "2026-12-04",
+      "t": "MassLive (Charlie McKenna, via Yahoo): the defense asks the SJC to end the murder case, arguing Judge Sullivan erred by declaring a mistrial without questioning the lone holdout; a \"probing judicial inquiry\" could have led to the juror's removal and avoided a mistrial.",
+      "u": "https://www.yahoo.com/news/us/articles/lindsay-clancy-asks-mass-high-150118247.html",
+      "s": "MassLive / Yahoo"
+    },
+    {
+      "date": "2026-12-04",
+      "t": "Western Mass News: Clancy's attorneys filed their request that the SJC dismiss the charges ahead of the retrial; Commonwealth response due Dec. 17, hearing Jan. 8, retrial March 29.",
+      "u": "https://www.westernmassnews.com/2026/12/04/clancys-attorneys-file-motion-toss-charges-ahead-retrial/",
+      "s": "Western Mass News"
+    },
+    {
+      "date": "2026-12-03",
+      "t": "NBC Boston (updated Dec. 4): the defense filed its appellant brief asking the SJC to dismiss all three murder charges on double jeopardy grounds, writing that the Commonwealth was \"complicit\" in the trial court's misunderstanding of its discretion. Commonwealth reply due Dec. 17.",
+      "u": "https://www.nbcboston.com/news/local/lindsay-clancy-defense-sjc-argument/4059021/",
+      "s": "NBC Boston"
+    },
     {
       "date": "2026-12-03",
       "t": "Boston Globe: Clancy's attorneys Martin Weinberg, Kevin Reddington and Michael Pabian filed their brief asking the SJC to dismiss the murder charges on double jeopardy grounds. They argue Judge Sullivan declared the Sept. 4 mistrial without adequately investigating foreperson notes saying the sole holdout was not following the reasonable doubt instructions, and after denying requests for further inquiry or to seat an alternate. DA Timothy Cruz's response is due Dec. 17; hearing Jan. 8, 2027; retrial set for March 29.",
