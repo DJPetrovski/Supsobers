@@ -140,9 +140,17 @@
     src = sorted(src);
     if (!src.length) { listEl.appendChild(el('p', 'tp-empty', q ? 'Nothing matches that. Suggest it below.' : tab === 'open' ? 'No ideas yet. Be the first to suggest one.' : 'Nothing covered yet. Topics land here once the video is up.')); return; }
     listEl.classList.toggle('tp-gallery', view === 'grid');
-    if (view === 'grid') { src.forEach(function (t) { listEl.appendChild(tile(t)); }); return; }
+    // the ten most-voted ideas are a special set at the top; the rest follow, still highest first
+    var top10 = tab === 'open' && sort === 'votes' && !q && src.length > 10;
+    function sect(i) {
+      if (!top10) return;
+      if (i === 0) listEl.appendChild(el('h3', 'tp-sect tp-top', '\uD83C\uDFC6 Top 10 most voted'));
+      if (i === 10) listEl.appendChild(el('h3', 'tp-sect', 'More ideas. Vote one past the top 10 to move it up.'));
+    }
+    if (view === 'grid') { src.forEach(function (t, i) { sect(i); listEl.appendChild(tile(t)); }); return; }
     var lastLetter = '';
-    src.forEach(function (t) {
+    src.forEach(function (t, i) {
+      sect(i);
       if (sort === 'az') { var L = (t.title.charAt(0) || '#').toUpperCase(); if (!/[A-Z]/.test(L)) L = '#'; if (L !== lastLetter) { lastLetter = L; listEl.appendChild(el('h3', 'tp-letter', L)); } }
       var row = el('div', 'tp-row' + (voted[t.id] ? ' on' : '') + (t.status === 'covered' ? ' done' : ''));
       if (t.status === 'approved') {
