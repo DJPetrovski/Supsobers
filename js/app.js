@@ -87,6 +87,9 @@
       var tn = threadsOf(v.id).filter(function (t) { return !t.auto; }).map(function (t) { return t.title || t.name; }).filter(Boolean);
       if (tn.length) bits.push('Storyline: ' + tn.slice(0, 2).join(', '));
       meta.textContent = bits.join('  |  ');
+      var dd = $('#rel-desc');
+      if (!dd) { dd = el('p', { id: 'rel-desc', 'class': 'rel-desc' }); meta.parentNode.insertBefore(dd, meta.nextSibling); }
+      dd.textContent = (window.SS.desc && window.SS.desc[v.id]) || ''; dd.hidden = !dd.textContent;
     }
   }
   // The videos that connect to this one spiral around it in their own tunnel.
@@ -130,6 +133,46 @@
 
   window.SS = { videos: [], openPlayer: openPlayer, threadList: function () { return threads; }, related: function (v, n) { return related(v, n || 14).map(function (r) { return r.v; }); } };
 
+  /* ---------- video descriptions: an (i) on the thumbnail flips it over to read what the video is about ---------- */
+  var DESC = {};
+  fetch('data/descriptions.json').then(function (r) { return r.json(); }).then(function (d) {
+    DESC = d || {}; window.SS.desc = DESC;
+    [].forEach.call(document.querySelectorAll('.tile-info[data-id]'), function (b) { if (DESC[b.getAttribute('data-id')]) b.hidden = false; });
+  }).catch(function () {});
+  function addFlip(btn, v) {
+    var info = el('span', { 'class': 'tile-info', role: 'button', tabindex: '0', 'aria-label': 'What is this video about? Flip the card.', 'data-id': v.id, text: 'i' });
+    info.hidden = !DESC[v.id];
+    var back = el('span', { 'class': 'tile-back', 'aria-hidden': 'true' }, [
+      el('b', { text: v.title || '' }),
+      el('span', { 'class': 'tb-d' }),
+      el('span', { 'class': 'tb-go', text: 'Tap to watch' })
+    ]);
+    btn.appendChild(back); btn.appendChild(info);
+    var flipped = false, busy = false;
+    function setFace() {
+      flipped = !flipped; btn.classList.toggle('flipped', flipped);
+      back.querySelector('.tb-d').textContent = flipped ? (DESC[v.id] || '') : '';
+      back.setAttribute('aria-hidden', flipped ? 'false' : 'true');
+      info.textContent = flipped ? '\u21A9' : 'i';
+      info.setAttribute('aria-label', flipped ? 'Flip back to the thumbnail' : 'What is this video about? Flip the card.');
+    }
+    function flip(e) {
+      e.preventDefault(); e.stopPropagation();
+      if (busy) return;
+      if (!btn.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { setFace(); return; }
+      busy = true;
+      btn.style.zIndex = 3;
+      btn.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(90deg)' }], { duration: 160, easing: 'ease-in' }).onfinish = function () {
+        setFace();
+        btn.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'rotateY(0deg)' }], { duration: 160, easing: 'ease-out' }).onfinish = function () { busy = false; btn.style.zIndex = ''; };
+      };
+    }
+    info.addEventListener('click', flip);
+    info.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') flip(e); });
+    info.addEventListener('mouseenter', function () { btn.classList.add('no-zoom'); });
+    info.addEventListener('mouseleave', function () { btn.classList.remove('no-zoom'); });
+  }
+
   /* ---------- tiles ---------- */
   function tile(v, index, hiddenCopy) {
     var real = ID_RE.test(v.id || '');
@@ -143,6 +186,7 @@
     if (v.members) btn.appendChild(el('span', { 'class': 'lock', text: v.patreon ? 'On Patreon' : 'Members only' }));
     else if (v.live) btn.appendChild(el('span', { 'class': 'badge-live', text: 'Live' }));
     if (hiddenCopy) { btn.setAttribute('tabindex', '-1'); btn.setAttribute('aria-hidden', 'true'); }
+    if (real && !hiddenCopy) addFlip(btn, v);
     btn.addEventListener('click', function () {
       if (v.members) window.open(v.url || ('https://www.youtube.com/watch?v=' + v.id), '_blank', 'noopener');
       else if (real) openPlayer(v);

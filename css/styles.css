@@ -2337,3 +2337,20 @@ html.po-lock, html.po-lock body { overflow: hidden; }
 .gq-ans { margin: .2rem 0 .6rem; }
 .gq-small { opacity: .7; font-size: .9rem; margin: 0; }
 .gq-body { padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); }
+
+/* video descriptions: flip a thumbnail over */
+.tile-info { position: absolute; top: 6px; right: 6px; z-index: 4; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: rgba(8,2,5,.82); border: 1px solid rgba(255,255,255,.55); color: #fff; font: 700 .9rem/1 Georgia, serif; font-style: italic; cursor: pointer; }
+.tile-info:hover, .tile-info:focus-visible { background: #c4121f; border-color: #fff; outline: none; }
+.tile-info[hidden] { display: none; }
+.tile .lock ~ .tile-info, .tile .badge-live ~ .tile-info { top: 34px; }
+.tile-back { display: none; position: absolute; inset: 0; z-index: 2; flex-direction: column; gap: 6px; padding: 10px 40px 10px 12px; background: linear-gradient(135deg, #2a060b, #0b0204 70%); color: var(--bone, #f4efe6); overflow: hidden; }
+.tile.flipped .tile-back { display: flex; }
+.tile.flipped img, .tile.flipped .cap, .tile.flipped .badge-new, .tile.flipped .lock, .tile.flipped .badge-live { visibility: hidden; }
+.tile-back b { font-size: .8rem; line-height: 1.25; letter-spacing: .01em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tile-back .tb-d { font-size: .78rem; line-height: 1.38; opacity: .92; overflow-y: auto; flex: 1; text-align: left; }
+.tile-back .tb-go { font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: #ff6a73; }
+.tile.no-zoom:hover { transform: none; }
+@media (hover: none) { .tile-info { width: 32px; height: 32px; } }
+
+.rel-desc { margin: 4px 0 8px; font-size: .88rem; line-height: 1.45; opacity: .9; max-width: 70ch; }
+.rel-desc[hidden] { display: none; }
