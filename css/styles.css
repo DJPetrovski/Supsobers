@@ -2321,18 +2321,19 @@ html.po-lock, html.po-lock body { overflow: hidden; }
 .tp-sect.tp-top { margin-top: .2rem; font-size: 1.1rem; opacity: 1; color: var(--accent, #c9a24b); }
 
 /* Sobercade: Guess the Story */
-.gs { max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; }
-.gs[hidden] { display: none; }
-.gs .es-top { margin-bottom: .4rem; }
-.gs-body { display: flex; flex-direction: column; gap: .8rem; padding: .6rem 0 1.2rem; }
-.gs-clues { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: .5rem; font-size: 1.05rem; line-height: 1.4; }
-.gs-choices { display: grid; gap: .5rem; }
-.gs-choice { text-align: left; padding: .75rem .9rem; border: 1px solid currentColor; border-radius: .6rem; background: transparent; color: inherit; font: inherit; cursor: pointer; min-height: 48px; }
-.gs-choice:not(:disabled):hover { background: rgba(255,255,255,.08); }
-.gs-choice.right { border-width: 3px; border-color: #3fb26b; }
-.gs-choice.wrong { border-width: 3px; border-color: #d9534f; opacity: .85; }
-.gs-row { display: flex; flex-wrap: wrap; gap: .6rem; }
-.gs-verdict { font-weight: 700; font-size: 1.15rem; margin: 0; }
-.gs-verdict.ok { color: #3fb26b; } .gs-verdict.no { color: #d9534f; }
-.gs-ans { margin: .2rem 0 .6rem; }
-.gs-small { opacity: .7; font-size: .9rem; margin: 0; }
+.gq { max-width: 640px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; }
+.gq[hidden] { display: none; }
+.gq .es-top { margin-bottom: .4rem; }
+.gq-body { display: flex; flex-direction: column; gap: .8rem; padding: .6rem 0 1.2rem; }
+.gq-clues { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: .5rem; font-size: 1.05rem; line-height: 1.4; }
+.gq-choices { display: grid; gap: .5rem; }
+.gq-choice { text-align: left; padding: .75rem .9rem; border: 1px solid currentColor; border-radius: .6rem; background: transparent; color: inherit; font: inherit; cursor: pointer; min-height: 48px; }
+.gq-choice:not(:disabled):hover { background: rgba(255,255,255,.08); }
+.gq-choice.right { border-width: 3px; border-color: #3fb26b; }
+.gq-choice.wrong { border-width: 3px; border-color: #d9534f; opacity: .85; }
+.gq-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.gq-verdict { font-weight: 700; font-size: 1.15rem; margin: 0; }
+.gq-verdict.ok { color: #3fb26b; } .gq-verdict.no { color: #d9534f; }
+.gq-ans { margin: .2rem 0 .6rem; }
+.gq-small { opacity: .7; font-size: .9rem; margin: 0; }
+.gq-body { padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px)); }
