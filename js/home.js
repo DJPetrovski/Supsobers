@@ -74,7 +74,7 @@
     k.addEventListener('blur', later);
     k.addEventListener('click', function (e) {
       var external = k.target === '_blank';
-      if (touch && armed !== key) { e.preventDefault(); armed = key; show(key); hint.textContent = external ? 'Tap again to open.' : 'Tap again to go in.'; later(); return; }
+      // one tap goes straight in (it used to preview first on touch screens)
       if (key === 'voice') { e.preventDefault(); if (window.SS && SS.openAssistant) SS.openAssistant(true); return; }
       if (key === 'music') { e.preventDefault(); if (window.SS && SS.openMusic) SS.openMusic(true); return; }
       if (key === 'search') { e.preventDefault(); if (window.SS && SS.openSearch) SS.openSearch(); return; }
