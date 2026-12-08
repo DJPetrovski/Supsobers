@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "status": "Mistrial declared Sept. 4, 2026 after a deadlocked jury (reported 11-1 for acquittal). On Nov. 9, 2026 Judge Sullivan denied the defense double jeopardy motion to dismiss, the motion to investigate the holdout juror, and the prosecution's gag order request. On Nov. 16, 2026 Judge Sullivan set the retrial to begin March 29, 2027 over the prosecution's objection (prosecutors had asked for May, then late April); final pretrial conference Feb. 18, 2027. The DA's office has not said what charges it will pursue; defense attorney Reddington expects first-degree murder counts and wants them reduced to second degree. Clancy remains in custody at a Massachusetts hospital. Defense appellate counsel Martin Weinberg says an appeal to the SJC is expected. Per CBS Boston (Nov. 16), prosecutors will retry on first-degree murder charges; next status hearing is Dec. 30, 2026; defense plans to renew its request for a split trial. On Nov. 19, 2026 SJC Justice Dewar found full-court review of the defense appeal warranted; briefs due Dec. 3, Dec. 17, Dec. 28 with oral argument expected January 2027. Jury notes from the first trial were released Nov. 18. On Nov. 24, 2026 prosecutors asked the SJC to postpone the retrial pending the double jeopardy appeal; the SJC denied the request on Nov. 25, keeping the March 29, 2027 date. Per WHDH (Nov. 27), the full SJC will hear oral argument on the double jeopardy appeal on January 8, 2027. On Dec. 2 the Boston Globe and Boston 25 reported oral argument is set for Jan. 8, 2027, and gave Dec. 2 (not Dec. 3) as the defense brief deadline. On Dec. 3 the Boston Globe reported that the defense filed its SJC brief; the Commonwealth's response is due Dec. 17.",
   "trial": [
     {
@@ -427,6 +427,12 @@
   ],
   "updates": [
     {
+      "date": "2026-12-08",
+      "t": "People (Chris Spargo, via Yahoo): why defense attorney Weinberg says the Clancy appeal differs from Karen Read's failed double jeopardy appeal. The article gives Jan. 6 for the SJC appearance; earlier reports give Jan. 8.",
+      "u": "https://yahoo.com/news/us/articles/mass-murder-mistrials-lindsay-clancy-194613976.html",
+      "s": "People via Yahoo"
+    },
+    {
       "date": "2026-12-06",
       "t": "Fox News (Greg Wehner, updated Dec. 7): the defense's 89-page SJC brief distinguishes the Karen Read double jeopardy ruling, arguing the juror problems surfaced before Clancy's mistrial order, not after as in Read's case.",
       "u": "https://www.foxnews.com/us/lindsay-clancy-lawyers-reject-karen-read-comparison-ask-top-court-toss-murder-charges",
@@ -839,6 +845,18 @@
       "t": "ABC News / Good Morning America: Clancy's first hearing since the Sept. 4 mistrial; attorney Kevin Reddington argued the case should be dismissed for lack of evidence, prosecutors opposed, no retrial date set, next hearing Nov. 2. Page includes court pool video (2:07, \"Clancy attorney: No evidence Lindsay killed children\").",
       "u": "https://goodmorningamerica.com/news/story/lindsay-clancy-return-court-1st-time-mistrial-136841854",
       "s": "ABC News / GMA"
+    },
+    {
+      "date": "2026-09-20",
+      "t": "CBS News 60 Minutes: Patrick Clancy's first interview since the mistrial, on Lindsay Clancy's illness and treatment, the day of the killings, his testimony and his forgiveness of her.",
+      "u": "https://www.cbsnews.com/news/patrick-clancy-grief-children-mistrial-60-minutes/",
+      "s": "CBS News"
+    },
+    {
+      "date": "2026-09-20",
+      "t": "CBS News: transcript of the 60 Minutes interview with Patrick Clancy.",
+      "u": "https://www.cbsnews.com/news/patrick-clancy-60-minutes-transcript/",
+      "s": "CBS News"
     },
     {
       "date": "2026-09-18",
