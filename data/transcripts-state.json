@@ -1023,5 +1023,10 @@
   "tried": "2026-12-10",
   "status": "ok",
   "kind": "asr"
+ },
+ "EFI2RHgwKRA": {
+  "tried": "2026-12-13",
+  "status": "ok",
+  "kind": "asr"
  }
 }
