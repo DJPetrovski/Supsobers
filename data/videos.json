@@ -1,6 +1,13 @@
 {
   "videos": [
     {
+      "id": "vu9pf1FhGdk",
+      "title": "Should There Be An Investigation Into President Donald Trump?",
+      "published": "2026-12-14",
+      "at": "2026-12-14T17:50:19Z",
+      "seconds": 5550
+    },
+    {
       "id": "EFI2RHgwKRA",
       "title": "One Man. Two Shots. The Prison Industrial Webb",
       "published": "2026-12-12",
@@ -1587,5 +1594,5 @@
       "views": 1900
     }
   ],
-  "viewsAt": "2026-12-14"
+  "viewsAt": "2026-12-15"
 }
