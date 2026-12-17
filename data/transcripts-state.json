@@ -925,7 +925,7 @@
   "kind": "asr"
  },
  "gkCUWG7Eqy8": {
-  "tried": "2026-12-16",
+  "tried": "2026-12-17",
   "status": "ok",
   "kind": "standard"
  },
@@ -1030,7 +1030,8 @@
   "kind": "asr"
  },
  "vu9pf1FhGdk": {
-  "tried": "2026-12-15",
-  "status": "none"
+  "tried": "2026-12-17",
+  "status": "ok",
+  "kind": "asr"
  }
 }
