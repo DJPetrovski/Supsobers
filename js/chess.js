@@ -260,15 +260,20 @@
       return fall(v, ux, uy, c, ux >= 0 ? 1 : -1);
     }).then(function () { gun.remove(); return glide(a, f, t, 240); });
   }
-  function stab(a, v, A, V, ux, uy, dist, c, f, t) { // pawn: knife
-    var ang = Math.atan2(uy, ux) * 180 / Math.PI;
-    a.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(' + -ux * c * .22 + 'px,' + -uy * c * .22 + 'px) scale(1.05)', offset: .45 }, { transform: 'translate(' + ux * (dist - c * .55) + 'px,' + uy * (dist - c * .55) + 'px)' }], { duration: 420, easing: 'ease-in', fill: 'forwards' });
-    return delay(400).then(function () {
-      SND.stab(); var k = fx('cx-knife', KNIFE, V.x, V.y, c * .95, c * .32); k.style.transform = 'translate(-50%,-50%) rotate(' + (ang + 20) + 'deg)'; k.animate([{ opacity: 0 }, { opacity: 1 }, { opacity: 1 }, { opacity: 0 }], { duration: 650, fill: 'forwards' });
-      [0, 1, 2].forEach(function (i) { var s = fx('cx-slash', '', V.x, V.y, c * 1.25, 5); s.animate([{ transform: 'translate(-50%,-50%) rotate(' + (-40 + i * 22) + 'deg) scaleX(0)', opacity: 1 }, { transform: 'translate(-50%,-50%) rotate(' + (-40 + i * 22) + 'deg) scaleX(1)', opacity: 1, offset: .4 }, { transform: 'translate(-50%,-50%) rotate(' + (-40 + i * 22) + 'deg) scaleX(1)', opacity: 0 }], { duration: 480, delay: i * 70, fill: 'forwards' }).finished.then(function () { s.remove(); }); });
-      burst('STAB!', V.x + c * .1, V.y - c * .5, '#ff5a63'); shake(4, 220);
-      return v.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(' + ux * c * .16 + 'px,' + uy * c * .16 + 'px) rotate(' + (ux >= 0 ? 12 : -12) + 'deg)', offset: .2 }, { transform: 'translate(' + ux * c * .1 + 'px,' + (uy * c * .1 + c * .2) + 'px) rotate(' + (ux >= 0 ? 95 : -95) + 'deg) scale(.8)', opacity: 0 }], { duration: 800, easing: 'ease-in', fill: 'forwards' }).finished;
-    }).then(function () { return glide(a, f, t, 230); });
+  function stab(a, v, A, V, ux, uy, dist, c, f, t) { // pawn: throws a knife at the piece
+    var ang = Math.atan2(uy, ux) * 180 / Math.PI, sx = A.x + ux * c * .5, sy = A.y + uy * c * .5, tx = V.x - ux * c * .15, ty = V.y - uy * c * .15;
+    a.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(' + -ux * c * .2 + 'px,' + -uy * c * .2 + 'px) rotate(' + (ux >= 0 ? -14 : 14) + 'deg)', offset: .6 }, { transform: 'translate(' + ux * c * .1 + 'px,' + uy * c * .1 + 'px) rotate(' + (ux >= 0 ? 8 : -8) + 'deg)' }], { duration: 380, easing: 'ease-in-out', fill: 'forwards' });
+    return delay(360).then(function () {
+      SND.stab(); var k = fx('cx-knife', KNIFE, sx, sy, c * .8, c * .27);
+      var spins = Math.max(2, Math.round(dist / c)) * 360, fl = Math.max(240, Math.min(520, dist * 1.4));
+      k.animate([{ transform: 'translate(-50%,-50%) rotate(' + ang + 'deg)', opacity: 1 }, { transform: 'translate(' + (-50 + tx - sx) + 'px,' + (-50 + ty - sy) + 'px) rotate(' + (ang + spins) + 'deg)', opacity: 1 }], { duration: fl, easing: 'linear', fill: 'forwards' });
+      return delay(fl).then(function () {
+        k.getAnimations().forEach(function (x) { x.cancel(); }); k.style.left = tx + 'px'; k.style.top = ty + 'px'; k.style.transform = 'translate(-50%,-50%) rotate(' + (ang + 12) + 'deg)';
+        SND.stab(); burst('THUNK!', V.x, V.y - c * .6, '#ff5a63'); shake(5, 240); flash(V.x, V.y, '#ffd0d0', 1.1, 220);
+        k.animate([{ transform: 'translate(-50%,-50%) rotate(' + (ang + 12) + 'deg) scale(1)' }, { transform: 'translate(-50%,-50%) rotate(' + (ang + 6) + 'deg) scale(1.2)', offset: .15 }, { transform: 'translate(-50%,-50%) rotate(' + (ang + 12) + 'deg) scale(1)' }], { duration: 300 });
+        return v.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(' + ux * c * .18 + 'px,' + uy * c * .18 + 'px) rotate(' + (ux >= 0 ? 14 : -14) + 'deg)', offset: .15 }, { transform: 'translate(' + ux * c * .18 + 'px,' + uy * c * .18 + 'px) rotate(' + (ux >= 0 ? 14 : -14) + 'deg)', offset: .4 }, { transform: 'translate(' + ux * c * .1 + 'px,' + (uy * c * .1 + c * .22) + 'px) rotate(' + (ux >= 0 ? 95 : -95) + 'deg) scale(.8)', opacity: 0 }], { duration: 900, easing: 'ease-in', fill: 'forwards' }).finished;
+      }).then(function () { k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); return glide(a, f, t, 240); });
+    });
   }
   function kick(a, v, A, V, ux, uy, dist, c, f, t) { // knight: rears up and kicks
     a.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(' + -ux * c * .25 + 'px,' + -uy * c * .25 + 'px) rotate(' + (ux >= 0 ? -22 : 22) + 'deg)', offset: .35 }, { transform: 'translate(' + ux * (dist - c * .7) + 'px,' + uy * (dist - c * .7) + 'px) rotate(' + (ux >= 0 ? 16 : -16) + 'deg)' }], { duration: 520, easing: 'ease-in', fill: 'forwards' });
@@ -286,8 +291,18 @@
     });
   }
   function strangle(a, v, A, V, ux, uy, dist, c, f, t) { // queen: gets hands on him
-    var near = dist - c * .55;
-    return a.animate([{ transform: 'translate(0,0)' }, { transform: 'translate(' + ux * near + 'px,' + uy * near + 'px)' }], { duration: 300, easing: 'ease-in-out', fill: 'forwards' }).finished.then(function () {
+    var near = dist - c * .55, ang = Math.atan2(uy, ux) * 180 / Math.PI;
+    var rope = fx('cx-rope', '', A.x, A.y, dist, 5); rope.style.transformOrigin = '0 50%';
+    rope.animate([{ transform: 'rotate(' + ang + 'deg) scaleX(0)' }, { transform: 'rotate(' + ang + 'deg) scaleX(1)' }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+    a.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(' + (ux >= 0 ? -16 : 16) + 'deg)' }], { duration: 200, fill: 'forwards' });
+    return delay(260).then(function () {
+      SND.stab(); var lo = fx('cx-lasso', '', V.x, V.y, c * .85, c * .85); lo.animate([{ transform: 'translate(-50%,-50%) scale(2)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 180, fill: 'forwards' });
+      burst('GOTCHA!', V.x, V.y - c * .7, '#e6c27a'); v.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-10deg)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(0)' }], { duration: 300 });
+      return delay(380).then(function () {
+        rope.animate([{ transform: 'rotate(' + ang + 'deg) scaleX(1)' }, { transform: 'rotate(' + ang + 'deg) scaleX(' + (c * .55 / dist) + ')' }], { duration: 420, easing: 'ease-in', fill: 'forwards' });
+        return a.animate([{ transform: 'rotate(' + (ux >= 0 ? -16 : 16) + 'deg)' }, { transform: 'translate(' + ux * near + 'px,' + uy * near + 'px) rotate(0)' }], { duration: 420, easing: 'ease-in', fill: 'forwards' }).finished;
+      }).then(function () { rope.remove(); lo.remove(); });
+    }).then(function () {
       SND.choke(); var base = 'translate(' + ux * near + 'px,' + uy * near + 'px)', k = [], i;
       for (i = 0; i < 14; i++) k.push({ transform: base + ' translate(' + rnd(-3, 3) + 'px,' + rnd(-3, 3) + 'px) rotate(' + (i % 2 ? 5 : -5) + 'deg)' });
       a.animate(k, { duration: 900, fill: 'forwards' });

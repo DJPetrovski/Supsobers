@@ -2424,3 +2424,5 @@ html.po-lock, html.po-lock body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .cx-fx { display: none; } }
 .cx-svg.sm.w { --pf: #ff4652; --ps: #2a0407; --pd: #7a0f18; --pg: #2a0407; }
 .cx-svg.sm.b { --pf: #1b171c; --ps: #f1e7e0; --pd: #8b8798; --pg: #ff3b45; }
+.cx-rope { height: 5px !important; background: repeating-linear-gradient(90deg, #c9a45a 0 6px, #8a6a2e 6px 10px); border-radius: 3px; z-index: 8; margin-top: -2px; }
+.cx-lasso { border: 4px solid #c9a45a; border-radius: 50%; z-index: 9; }
