@@ -2380,11 +2380,11 @@ html.po-lock, html.po-lock body { overflow: hidden; }
 .cx-sq { position: relative; cursor: pointer; }
 .cx-sq.l { background: #a3182a; } .cx-sq.d { background: #120a0d; }
 .cx-sq.last::before { content: ''; position: absolute; inset: 0; background: rgba(255,210,58,.38); }
-.cx-sq.sel::before { content: ''; position: absolute; inset: 0; background: rgba(60,200,120,.55); }
+.cx-sq.sel::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.35); }
 .cx-sq.hint::before { content: ''; position: absolute; inset: 0; background: rgba(90,170,255,.55); }
 .cx-sq.chk::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgba(255,40,50,.95) 0%, rgba(255,40,50,0) 75%); }
-.cx-sq.tg::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; transform: translate(-50%,-50%); border-radius: 50%; background: rgba(20,20,20,.38); }
-.cx-sq.tg.cap::after { width: 86%; height: 86%; background: none; border: 4px solid rgba(220,30,40,.8); }
+.cx-sq.tg::after { content: ''; position: absolute; left: 50%; top: 50%; width: 30%; height: 30%; transform: translate(-50%,-50%); border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 0 8px 2px rgba(255,255,255,.7); }
+.cx-sq.tg.cap::after { width: 86%; height: 86%; background: none; border: 4px solid #fff; box-shadow: 0 0 10px 2px rgba(255,255,255,.7); }
 .cx-rk, .cx-fl { position: absolute; font-style: normal; font-size: .62rem; font-weight: 700; line-height: 1; opacity: .8; pointer-events: none; color: #f1e7e0; }
 .cx-rk { left: 3px; top: 2px; } .cx-fl { right: 3px; bottom: 2px; }
 .cx-pcs, .cx-fx { position: absolute; inset: 0; pointer-events: none; }
