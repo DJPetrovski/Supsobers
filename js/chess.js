@@ -143,7 +143,7 @@
     status();
   }
   function label(color) { if (S.mode === 'two') return color === 1 ? 'White' : 'Black'; return color === S.side ? 'You (' + (color === 1 ? 'White' : 'Black') + ')' : 'Computer: ' + NAMES[S.level]; }
-  function trayHtml(color) { var arr = color === 1 ? S.cap.b : S.cap.w; /* pieces this colour has captured */ return arr.slice().sort(function (a, b) { return b - a; }).map(function (t) { return glyph(t * (color === 1 ? -1 : 1), 'sm'); }).join(''); }
+  function trayHtml(color) { var arr = color === 1 ? S.cap.b : S.cap.w; /* pieces this colour has captured */ return arr.slice().sort(function (a, b) { return b - a; }).map(function (t) { return glyph(t * (color === 1 ? -1 : 1), 'sm ' + (color === 1 ? 'b' : 'w')); }).join(''); }
   function status() {
     var p = S.pos, r = S.over || result(), t;
     if (r.over) { S.over = r; t = r.why === 'checkmate' ? 'Checkmate. ' + (r.result === '1-0' ? 'White' : 'Black') + ' wins.' : 'Draw by ' + r.why + '.'; }
