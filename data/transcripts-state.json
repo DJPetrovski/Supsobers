@@ -1048,5 +1048,10 @@
   "tried": "2026-12-29",
   "status": "ok",
   "kind": "asr"
+ },
+ "ZF0mycKA_00": {
+  "tried": "2027-01-01",
+  "status": "ok",
+  "kind": "standard"
  }
 }
